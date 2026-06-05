@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>دفترچه دانش | ویرایشگر هوشمند</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="notebook-container">
+      <!-- نوار کناری بازطراحی شده -->
+      <aside class="master-sidebar">
+        <div class="sidebar-header">
+          <h2>📘 دفترچه‌ی دانش</h2>
+          <button id="darkToggle" aria-label="حالت شب">🌓</button>
+        </div>
+        <div class="sidebar-actions">
+          <input
+            type="text"
+            id="globalSearch"
+            placeholder="🔍 جستجو در عنوان یا متن ..."
+          />
+          <select id="orderSelect">
+            <option value="date">🕒 جدیدترین</option>
+            <option value="alpha">🔤 الفبایی</option>
+          </select>
+          <div class="double-buttons">
+            <button id="newMemoBtn">➕ یادداشت جدید</button>
+            <button id="newGroupBtn">📂 پوشه نو</button>
+          </div>
+        </div>
+
+        <div class="dynamic-lists">
+          <div class="list-block">
+            <h4>📌 پین‌شده</h4>
+            <ul id="pinnedMemosList"></ul>
+          </div>
+          <div class="list-block">
+            <h4>🗂 پوشه‌ها</h4>
+            <ul id="groupsContainer"></ul>
+          </div>
+          <div class="list-block">
+            <h4>📄 بدون پوشه</h4>
+            <ul id="looseMemosList"></ul>
+          </div>
+        </div>
+
+        <div class="sidebar-footer-actions">
+          <button id="exportAllData" class="json-btn">📤 خروجی JSON</button>
+          <label for="jsonImportFile" class="json-upload-label"
+            >📥 ورود JSON</label
+          >
+          <input
+            type="file"
+            id="jsonImportFile"
+            accept=".json"
+            style="display: none"
+          />
+        </div>
+      </aside>
+
+      <!-- منطقه اصلی ویرایشگر -->
+      <main class="main-workspace">
+        <div class="memo-header-row">
+          <input
+            type="text"
+            id="memoTitleField"
+            placeholder="عنوان یادداشت ..."
+          />
+          <div class="action-group">
+            <select id="categorySelector"></select>
+            <button id="pinCurrentMemoBtn" title="پین کردن">📌</button>
+            <button
+              id="deleteCurrentMemoBtn"
+              class="delete-btn"
+              style="color: #e05a5a"
+            >
+              🗑️ حذف
+            </button>
+          </div>
+        </div>
+
+        <div class="styling-toolbar">
+          <button id="boldAction">B</button>
+          <button id="italicAction">I</button>
+          <button id="underlineAction">U</button>
+          <div class="color-group">
+            <span>🎨 هایلایت:</span>
+            <input type="color" id="highlightColorPicker" value="#fde047" />
+            <button id="insertHighlightBtn">اعمال</button>
+          </div>
+          <button id="heading1Action">H1</button>
+          <button id="heading2Action">H2</button>
+          <button id="heading3Action">H3</button>
+          <button id="bulletListBtn">• لیست</button>
+          <button id="numberListBtn">1. لیست عددی</button>
+          <button id="linkBtn">🔗 لینک</button>
+          <button id="inlineCodeBtn">`کد`</button>
+          <button id="codeBlockBtn">``` بلوک کد</button>
+        </div>
+
+        <div class="dual-editor">
+          <textarea
+            id="memoRawContent"
+            class="textarea-md"
+            placeholder="محتوای خود را با مارکداون بنویسید ..."
+          ></textarea>
+          <div id="liveMarkdownPreview" class="preview-pane"></div>
+        </div>
+      </main>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
